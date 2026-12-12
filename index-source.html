@@ -113,6 +113,43 @@ footer{border-top:1px solid rgba(255,255,255,.06);margin-top:20px;padding:34px 2
 footer .lk{margin-top:10px;font-size:13px;color:var(--dim)}
 footer .lk a{margin:0 8px}
 
+/* ---------- App Modal ---------- */
+.card{cursor:pointer}
+.overlay{position:fixed;inset:0;background:rgba(4,10,12,.82);backdrop-filter:blur(6px);
+  display:none;align-items:center;justify-content:center;z-index:100;padding:20px}
+.overlay.open{display:flex}
+.modal{background:linear-gradient(180deg,#0f2226,#0b3732);border:1px solid rgba(45,212,191,.28);
+  border-radius:22px;max-width:760px;width:100%;max-height:92vh;overflow-y:auto;
+  box-shadow:0 30px 90px rgba(0,0,0,.65);position:relative;animation:pop .2s ease}
+.modal::-webkit-scrollbar{width:8px}
+.modal::-webkit-scrollbar-thumb{background:rgba(45,212,191,.4);border-radius:4px}
+.modal .m-close{position:absolute;top:14px;right:14px;width:40px;height:40px;border-radius:12px;
+  background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);color:#fff;font-size:22px;
+  cursor:pointer;line-height:1;z-index:5;transition:.15s}
+.modal .m-close:hover{background:rgba(45,212,191,.2);border-color:#2dd4bf}
+.modal .m-shot{width:100%;max-height:320px;object-fit:cover;object-position:top;border-radius:22px 22px 0 0;
+  border-bottom:1px solid var(--card-border);display:block}
+.modal .m-body{padding:26px 30px 30px}
+.modal .m-head{display:flex;align-items:center;gap:14px;margin-bottom:8px}
+.modal .m-head h3{font-size:28px;font-weight:800}
+.modal .m-ver{color:var(--dim);font-size:13px;margin-bottom:16px}
+.modal .m-desc{color:var(--sub);font-size:15px;line-height:1.6;margin-bottom:18px}
+.modal .m-feats{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+.modal .m-feats span{background:rgba(45,212,191,.1);border:1px solid rgba(45,212,191,.24);
+  color:var(--teal-soft);font-size:13px;font-weight:600;padding:6px 12px;border-radius:999px}
+.modal .m-sec{border-top:1px solid var(--card-border);padding-top:18px;margin-top:18px}
+.modal .m-sec h4{font-size:16px;font-weight:700;margin-bottom:10px;color:#fff}
+.modal .m-steps{list-style:none;counter-reset:st;display:flex;flex-direction:column;gap:10px}
+.modal .m-steps li{position:relative;padding-left:34px;color:var(--text);font-size:14px;line-height:1.5}
+.modal .m-steps li::before{counter-increment:st;content:counter(st);position:absolute;left:0;top:0;
+  width:24px;height:24px;border-radius:8px;background:#2dd4bf;color:#06231d;font-weight:800;
+  display:flex;align-items:center;justify-content:center;font-size:13px}
+.modal .vb-note{background:rgba(45,212,191,.1);border:1px solid rgba(45,212,191,.3);border-radius:12px;
+  padding:14px 16px;margin-top:16px;color:var(--teal-soft);font-size:13.5px;line-height:1.5}
+.modal .vb-note a{font-weight:700;text-decoration:underline}
+.modal .m-dl{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+@keyframes pop{from{opacity:0;transform:scale(.94) translateY(12px)}to{opacity:1;transform:none}}
+
 @media(max-width:720px){
   .grid{grid-template-columns:1fr}
   .hero{padding-top:50px}
@@ -234,6 +271,89 @@ footer .lk a{margin:0 8px}
   </div>
 </section>
 
+<!-- Modal: Equalizer -->
+<div class="overlay" id="modal-eq" role="dialog" aria-modal="true" aria-label="My Equalizer">
+  <div class="modal">
+    <button class="m-close" aria-label="Закрыть">×</button>
+    <img class="m-shot" src="assets/img/equalizer.png" alt="My Equalizer">
+    <div class="m-body">
+      <div class="m-head"><h3>My Equalizer</h3></div>
+      <div class="m-ver">Версия 0.1.0-beta</div>
+      <p class="m-desc">10-полосный эквалайзер в реальном времени. Настрой звук системы — музыку, игры и Discord. Пресеты меняют звук сразу, есть спектр и визуализатор.</p>
+      <div class="m-feats"><span>10 полос</span><span>12 пресетов</span><span>спектр</span><span>VB-Cable</span><span>общий уровень</span></div>
+      <div class="m-sec"><h4>Как настроить под себя</h4>
+        <ol class="m-steps">
+          <li>Скачай и установи приложение ниже.</li>
+          <li>Включи трек в Яндекс Музыке или любой программе.</li>
+          <li>Нажми «Направить весь звук в кабель» и затем «Включить».</li>
+          <li>Двигай ползунки или выбирай пресет — звук меняется на слух.</li>
+        </ol>
+        <div class="vb-note">⚠️ Для обработки музыки нужен бесплатный виртуальный кабель <strong>VB-Cable</strong>: скачай с официального сайта <a href="https://vb-audio.com/Cable/" target="_blank" rel="noopener">vb-audio.com/Cable</a> и установи (перезагрузи устройство после этого).</div>
+      </div>
+      <div class="m-dl">
+        <a class="btn btn-primary" href="https://github.com/miron10291/MyEqualizer/releases/download/v0.1.0-beta/MyEqualizer-Setup-0.1.0-beta.exe">⬇ Установщик</a>
+        <a class="btn btn-ghost" href="https://github.com/miron10291/MyEqualizer/releases/download/v0.1.0-beta/MyEqualizer.exe">Портативный</a>
+        <a class="btn btn-ghost" href="https://github.com/miron10291/MyEqualizer" target="_blank" rel="noopener">Открыть GitHub</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal: SoundPad -->
+<div class="overlay" id="modal-sp" role="dialog" aria-modal="true" aria-label="My SoundPad">
+  <div class="modal">
+    <button class="m-close" aria-label="Закрыть">×</button>
+    <img class="m-shot" src="assets/img/soundpad.png" alt="My SoundPad">
+    <div class="m-body">
+      <div class="m-head"><h3>My SoundPad</h3></div>
+      <div class="m-ver">Версия 3.0</div>
+      <p class="m-desc">Звуковая панель с горячими клавишами. Вешай любые звуки и мемы на клавиши и запускай их в один клик прямо в стриме, звонке или игре.</p>
+      <div class="m-feats"><span>горячие клавиши</span><span>плитки</span><span>трей</span><span>темы</span><span>своя громкость</span></div>
+      <div class="m-sec"><h4>Как начать</h4>
+        <ol class="m-steps">
+          <li>Установи приложение ниже.</li>
+          <li>Нажми «Добавить звук» и выбери любой аудиофайл (mp3, wav).</li>
+          <li>Назначь клавишу (F1–F12 или другую) — звук готов.</li>
+          <li>Запускай звук нажатием клавиши из любого окна.</li>
+        </ol>
+      </div>
+      <div class="m-dl">
+        <a class="btn btn-primary" href="https://github.com/miron10291/MySoundPad/releases/download/v3.0/MySoundPad-Setup-v3.0.exe">⬇ Установщик</a>
+        <a class="btn btn-ghost" href="https://github.com/miron10291/MySoundPad/releases/download/v3.0/MySoundPad.exe">Портативный</a>
+        <a class="btn btn-ghost" href="https://github.com/miron10291/MySoundPad" target="_blank" rel="noopener">Открыть GitHub</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal: VoiceMod -->
+<div class="overlay" id="modal-vm" role="dialog" aria-modal="true" aria-label="My VoiceMod">
+  <div class="modal">
+    <button class="m-close" aria-label="Закрыть">×</button>
+    <img class="m-shot" src="assets/img/voicemod.png" alt="My VoiceMod">
+    <div class="m-body">
+      <div class="m-head"><h3>My VoiceMod</h3></div>
+      <div class="m-ver">Версия 1.0</div>
+      <p class="m-desc">Вокодер для смены голоса в реальном времени. Стань роботом, чипухой, демоном или великаном в Discord и стримах. Обрабатывает микрофон на лету.</p>
+      <div class="m-feats"><span>12 пресетов</span><span>питч</span><span>эхо</span><span>хорус</span><span>вибрато</span></div>
+      <div class="m-sec"><h4>Как использовать</h4>
+        <ol class="m-steps">
+          <li>Установи приложение ниже.</li>
+          <li>Выбери пресет голоса (Robot, Demon, Chipmunk и др.).</li>
+          <li>В настройках выходом выбери CABLE Input (не забудь VB-Cable).</li>
+          <li>Нажми «Включить» — голос менятся в Discord и играх.</li>
+        </ol>
+        <div class="vb-note">⚠️ Для передачи обработанного голоса в Discord нужен виртуальный кабель <strong>VB-Cable</strong>: скачай с официального сайта <a href="https://vb-audio.com/Cable/" target="_blank" rel="noopener">vb-audio.com/Cable</a>.</div>
+      </div>
+      <div class="m-dl">
+        <a class="btn btn-primary" href="https://github.com/miron10291/MyVoiceMod/releases/download/v1.0/MyVoiceMod-Setup-v1.0.exe">⬇ Установщик</a>
+        <a class="btn btn-ghost" href="https://github.com/miron10291/MyVoiceMod/releases/download/v1.0/MyVoiceMod.exe">Портативный</a>
+        <a class="btn btn-ghost" href="https://github.com/miron10291/MyVoiceMod" target="_blank" rel="noopener">Открыть GitHub</a>
+      </div>
+    </div>
+  </div>
+</div>
+
 <footer>
   <p>My Tools — бесплатные аудио-приложения для Windows</p>
   <div class="lk">
@@ -256,6 +376,37 @@ footer .lk a{margin:0 8px}
     cards.forEach(card=>{
       card.style.display = (cat==='all' || card.dataset.cat===cat) ? '' : 'none';
     });
+  });
+
+  // Модальные окна приложений
+  const overlayId = { 'music':'modal-eq', 'stream':'modal-sp', 'voice':'modal-vm' };
+  const openModal = function(id){
+    const o = document.getElementById(id);
+    if(o){ o.classList.add('open'); document.body.style.overflow='hidden'; }
+  };
+  const closeModal = function(o){
+    o.classList.remove('open'); document.body.style.overflow='';
+  };
+  cards.forEach(function(card){
+    card.addEventListener('click', function(e){
+      // если клик по кнопке скачивания/ссылке — не открывать модалку
+      if(e.target.closest('a')) return;
+      const mid = overlayId[card.dataset.cat];
+      if(mid) openModal(mid);
+    });
+  });
+  document.querySelectorAll('.overlay').forEach(function(o){
+    // клик по подложке (за пределами .modal) — закрыть
+    o.addEventListener('click', function(e){
+      if(e.target === o) closeModal(o);
+    });
+    const x = o.querySelector('.m-close');
+    if(x) x.addEventListener('click', function(){ closeModal(o); });
+  });
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape'){
+      document.querySelectorAll('.overlay.open').forEach(closeModal);
+    }
   });
 })();
 </script>
